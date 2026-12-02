@@ -6,6 +6,18 @@ A beautiful, interactive 3D Christmas Snow Globe built with Three.js. This proje
 
 <img width="3199" height="1718" alt="image" src="https://github.com/user-attachments/assets/b9079dde-7304-46d0-ae22-0fe0cd329f9e" />
 
+## Run locally · ローカル起動 · 本地运行
+
+Run this command from the root of a fresh clone. Open `http://127.0.0.1:8000/` in a WebGL 2 browser with internet access to load Three.js from unpkg. The 85 MiB environment map can take a moment to load.
+
+クローンしたリポジトリのルートで次のコマンドを実行し、WebGL 2 対応ブラウザーで `http://127.0.0.1:8000/` を開いてください。Three.js の読み込みにはインターネット接続が必要です。85 MiB の環境マップの読み込みには時間がかかることがあります。
+
+克隆后，在仓库根目录运行以下命令，再用支持 WebGL 2 的浏览器打开 `http://127.0.0.1:8000/`。Three.js 通过 unpkg 加载，需要联网。85 MiB 的环境贴图可能需要稍等片刻。
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
 ---
 
 ## 🇬🇧 English

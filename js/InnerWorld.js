@@ -3,15 +3,14 @@ import { BaseObject } from './BaseObject.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export class InnerWorld extends BaseObject {
-  tree = null;
-
-  // Role B visuals
-  _leafMat = null; // shared ShaderMaterial
-  _noiseTex = null; // DataTexture
-  _deco = null; // decoration group attached to tree
-  _swing = []; // swingable objects
-
   init() {
+    // BaseObject calls init() before subclass field initializers run.
+    this.tree = null;
+    this._leafMat = null;
+    this._noiseTex = null;
+    this._deco = null;
+    this._swing = [];
+
     console.log('InnerWorld: loading...');
 
     try {

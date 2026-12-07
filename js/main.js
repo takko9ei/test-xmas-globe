@@ -102,17 +102,24 @@ if (lights) {
 }
 
 // Render loop
+let previousFrameTime;
+
 function animate(time) {
   requestAnimationFrame(animate);
 
-  const timeSeconds = time * 0.001;
+  const timeSeconds = (time ?? 0) * 0.001;
+  const dt = previousFrameTime === undefined
+    ? 1 / 60
+    : Math.min((time - previousFrameTime) * 0.001, 0.05);
+  previousFrameTime = time;
 
   // automatically call update for all objects
   myObjects.forEach((obj) => {
-    if (obj.update) obj.update(timeSeconds, camera);
+    if (obj instanceof SnowSystem) obj.update(dt, camera);
+    else if (obj.update) obj.update(timeSeconds, camera);
   });
 
   renderer.render(scene, camera);
 }
 
-animate(0);
+animate();

@@ -125,9 +125,11 @@ export class SnowSystem extends BaseObject {
     this.mesh.setMatrixAt(i, dummy.matrix);
   }
 
-  update(time) {
+  update(dt, camera) {
     if (!this.mesh) return;
 
+    const step = dt * 60;
+    const damping = Math.pow(0.95, step);
     const { sphereRadius, sphereCenter } = this.params;
     const radiusSq = sphereRadius * sphereRadius;
 
@@ -197,8 +199,6 @@ export class SnowSystem extends BaseObject {
     this._lastWindowSize.copy(this._currentWindowSize);
 
     // Camera Basis Calculation
-    const camera = arguments[1]; // Expected to be passed from main.js
-
     this._cameraRight.set(1, 0, 0);
     this._cameraUp.set(0, 1, 0);
 
@@ -274,21 +274,20 @@ export class SnowSystem extends BaseObject {
       const p = this.particles[i];
 
       // Apply Inertia
-      // p.inertialVelocity += inertiaForce
-      p.inertialVelocity.add(this._inertiaForce);
+      p.inertialVelocity.addScaledVector(this._inertiaForce, step);
 
       // Damping
-      p.inertialVelocity.multiplyScalar(0.95);
+      p.inertialVelocity.multiplyScalar(damping);
 
-      // Move: position += velocity + inertialVelocity
+      // Move: position += (velocity + inertialVelocity) * step
       // To avoid allocating a new 'totalVelocity' vector, we add them sequentially
-      p.position.add(p.velocity);
-      p.position.add(p.inertialVelocity);
+      p.position.addScaledVector(p.velocity, step);
+      p.position.addScaledVector(p.inertialVelocity, step);
 
       // Rotate
-      p.rotation.x += p.rotSpeed.x;
-      p.rotation.y += p.rotSpeed.y;
-      p.rotation.z += p.rotSpeed.z;
+      p.rotation.x += p.rotSpeed.x * step;
+      p.rotation.y += p.rotSpeed.y * step;
+      p.rotation.z += p.rotSpeed.z * step;
 
       // Boundary Check
       this._tempPos.copy(p.position).sub(sphereCenter);

@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # js/*.js are ES modules loaded via importmap; there is no
+      # package.json, so syntax-check each as .mjs.
+      - name: Syntax-check ES modules
+        run: |
+          for f in js/*.js; do
+            cp "$f" /tmp/check.mjs
+            node --check /tmp/check.mjs || exit 1
+          done
+      - name: dt scaling test
+        run: node test/dt-scaling.test.js

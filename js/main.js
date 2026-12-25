@@ -9,6 +9,7 @@ import { InnerWorld } from './InnerWorld.js';
 import { SnowSystem } from './SnowSystem.js';
 import { EnvironmentSystem } from './EnvironmentSystem.js';
 import { Lights } from './Lights.js';
+import { computeDt } from './frameStep.js';
 
 // Standard Three.js setup
 const scene = new THREE.Scene();
@@ -108,9 +109,7 @@ function animate(time) {
   requestAnimationFrame(animate);
 
   const timeSeconds = (time ?? 0) * 0.001;
-  const dt = previousFrameTime === undefined
-    ? 1 / 60
-    : Math.min((time - previousFrameTime) * 0.001, 0.05);
+  const dt = computeDt(previousFrameTime, time);
   previousFrameTime = time;
 
   // automatically call update for all objects

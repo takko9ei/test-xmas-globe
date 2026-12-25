@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { BaseObject } from './BaseObject.js';
 import { createGlitterMaterial } from './GlitterAppearance.js';
+import { stepFromDt, dampingForStep } from './frameStep.js';
 
 export class SnowSystem extends BaseObject {
   init() {
@@ -128,8 +129,8 @@ export class SnowSystem extends BaseObject {
   update(dt, camera) {
     if (!this.mesh) return;
 
-    const step = dt * 60;
-    const damping = Math.pow(0.95, step);
+    const step = stepFromDt(dt);
+    const damping = dampingForStep(step);
     const { sphereRadius, sphereCenter } = this.params;
     const radiusSq = sphereRadius * sphereRadius;
 

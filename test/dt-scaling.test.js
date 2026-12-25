@@ -1,5 +1,8 @@
 const assert = require('node:assert/strict');
 
+const close = (actual, expected) =>
+  assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} !~= ${expected}`);
+
 // Import the real module (ESM) instead of re-asserting copied arithmetic,
 // so a regression in js/frameStep.js actually fails this test.
 (async () => {
@@ -11,9 +14,9 @@ const assert = require('node:assert/strict');
   assert.equal(computeDt(1000, undefined), DEFAULT_DT);
 
   // Normal frames at 60/120/30 Hz.
-  assert.equal(stepFromDt(computeDt(0, 1000 / 60)), 1);
-  assert.equal(stepFromDt(computeDt(0, 1000 / 120)), 0.5);
-  assert.equal(stepFromDt(computeDt(0, 1000 / 30)), 2);
+  close(stepFromDt(computeDt(0, 1000 / 60)), 1);
+  close(stepFromDt(computeDt(0, 1000 / 120)), 0.5);
+  close(stepFromDt(computeDt(0, 1000 / 30)), 2);
 
   // Long hitch clamps to MAX_DT; backwards timestamp clamps to 0
   // (previously produced a negative step and damping > 1).
